@@ -15,6 +15,7 @@ spec:
     metadata:
       labels:
         {{- include "chriss-weight-tracker.selectorLabels" . | nindent 8 }}
+        {{- include "chriss-weight-tracker.partOfLabel" . | nindent 8 }}
       annotations:
         {{- with .Values.podAnnotations }}
         {{- toYaml . | nindent 8 }}

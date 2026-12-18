@@ -36,6 +36,7 @@ Common labels
 {{- define "chriss-weight-tracker.labels" -}}
 helm.sh/chart: {{ include "chriss-weight-tracker.chart" . }}
 {{ include "chriss-weight-tracker.selectorLabels" . }}
+{{ include "chriss-weight-tracker.partOfLabel" . }}
 {{- if .Chart.AppVersion }}
 app.kubernetes.io/version: {{ .Chart.AppVersion | quote }}
 {{- end }}
@@ -48,4 +49,16 @@ Selector labels
 {{- define "chriss-weight-tracker.selectorLabels" -}}
 app.kubernetes.io/name: {{ include "chriss-weight-tracker.name" . }}
 app.kubernetes.io/instance: {{ .Release.Name }}
+{{- end }}
+
+{{/*
+The app this belongs to, for coven's alerts (see docs/deploying-apps.md in omelette-gay/coven). By coven's convention
+it's the app's namespace. Not a selector label, as a Deployment's selector can't change
+*/}}
+{{- define "chriss-weight-tracker.partOf" -}}
+weight-tracker
+{{- end }}
+
+{{- define "chriss-weight-tracker.partOfLabel" -}}
+app.kubernetes.io/part-of: {{ include "chriss-weight-tracker.partOf" . }}
 {{- end }}
